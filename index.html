@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Electric LLC - Certified Electrical Experts for Home & Business</title>
+    <meta name="description" content="AJ Electric LLC offers reliable, safe, and modern electrical services, including residential wiring, commercial solutions, and future-ready EV charger installations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --midnight-blue: #0A1931;
+            --slate-grey: #6B7280;
+            --electric-amber: #FFBF00;
+            --cloud-white: #F8F9FA;
+            --dark-bg: #050d18;
+
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Lato', sans-serif;
+
+            --transition-speed: 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--midnight-blue);
+            color: var(--slate-grey);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .cursor-dot, .cursor-outline {
+            pointer-events: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            opacity: 1;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            z-index: 9999;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--electric-amber);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 191, 0, 0.3);
+            transition-duration: 0s, 0.1s;
+        }
+        
+        body.link-hover .cursor-outline {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(255, 191, 0, 0.5);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--cloud-white);
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            color: var(--electric-amber);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover, button:hover {
+            color: var(--cloud-white);
+            cursor: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary {
+            background-color: var(--electric-amber);
+            color: var(--midnight-blue);
+        }
+
+        .btn-primary:hover {
+            color: var(--midnight-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 191, 0, 0.2);
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            margin-bottom: 1rem;
+        }
+        .section-title p {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--slate-grey);
+        }
+
+        /* Header */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            background-color: rgba(10, 25, 49, 0.8);
+            backdrop-filter: blur(10px);
+            transition: padding var(--transition-speed), background-color var(--transition-speed);
+        }
+        
+        .site-header.scrolled {
+            padding: 1rem 0;
+            background-color: rgba(10, 25, 49, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cloud-white);
+        }
+
+        .logo span {
+            color: var(--electric-amber);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav li {
+            margin-left: 2rem;
+        }
+
+        .main-nav a {
+            color: var(--cloud-white);
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--electric-amber);
+            transition: width var(--transition-speed);
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            width: 30px;
+            height: 22px;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: none;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--cloud-white);
+            border-radius: 3px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        body.nav-open .hamburger span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+        body.nav-open .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+        body.nav-open .hamburger span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            padding-top: 100px;
+            background: linear-gradient(rgba(10, 25, 49, 0.85), rgba(10, 25, 49, 0.95)), url('https://images.pexels.com/photos/8005396/pexels-photo-8005396.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center/cover;
+        }
+        .hero-content {
+            max-width: 700px;
+        }
+        .hero-content h1 {
+            margin-bottom: 1.5rem;
+        }
+        .hero-content h1 span {
+            color: var(--electric-amber);
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--cloud-white);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+        .hero-content .btn {
+            font-size: 1.1rem;
+        }
+        
+        /* Circuit Path Motif */
+        .circuit-path {
+            position: absolute;
+            stroke: rgba(255, 191, 0, 0.15);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+        
+        .is-visible .circuit-path {
+            stroke-dashoffset: 0;
+        }
+        
+        #services .circuit-path {
+            top: 20%;
+            left: -100px;
+            transform: rotate(45deg);
+        }
+
+        #why-us .circuit-path {
+            bottom: 10%;
+            right: -150px;
+            transform: rotate(-30deg);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .service-card {
+            background: rgba(10, 25, 49, 0.7);
+            border: 1px solid rgba(107, 114, 128, 0.2);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border-color: rgba(255, 191, 0, 0.4);
+        }
+        .service-icon {
+            color: var(--electric-amber);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            height: 48px;
+        }
+        
+        .service-icon svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--electric-amber);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+        
+        /* Why Choose Us Section */
+        #why-us {
+            background-color: var(--dark-bg);
+        }
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        .feature-icon {
+            color: var(--electric-amber);
+            font-size: 2rem;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        .feature-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--electric-amber);
+            stroke-width: 2;
+        }
+        
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--dark-bg);
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 25, 49, 0.95), transparent);
+            padding: 3rem 1.5rem 1.5rem;
+            color: var(--cloud-white);
+            transform: translateY(50%);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.7);
+        }
+        .project-overlay h4 {
+            margin-bottom: 0.5rem;
+        }
+        .project-overlay p {
+            font-size: 0.9rem;
+            color: var(--slate-grey);
+            margin: 0;
+        }
+
+        /* About Section */
+        #about {
+             background-color: var(--dark-bg);
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .about-text h3 {
+            color: var(--electric-amber);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonial-slider {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            position: relative;
+        }
+        .testimonial {
+            display: none;
+        }
+        .testimonial.active {
+            display: block;
+        }
+        .testimonial-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--cloud-white);
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--electric-amber);
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: var(--dark-bg);
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            background: var(--midnight-blue);
+            padding: 4rem;
+            border-radius: 8px;
+            border: 1px solid rgba(107, 114, 128, 0.2);
+        }
+        .contact-info h3 {
+            margin-bottom: 2rem;
+        }
+        .contact-details p {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-details svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--electric-amber);
+            flex-shrink: 0;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-bg);
+            border: 1px solid rgba(107, 114, 128, 0.3);
+            border-radius: 6px;
+            color: var(--cloud-white);
+            font-family: var(--font-body);
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--electric-amber);
+            box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.2);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--dark-bg);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(107, 114, 128, 0.2);
+        }
+        .footer-socials {
+            margin-bottom: 1.5rem;
+        }
+        .footer-socials a {
+            margin: 0 1rem;
+            color: var(--slate-grey);
+            font-size: 1.5rem;
+        }
+        .footer-socials a:hover {
+            color: var(--electric-amber);
+        }
+        .copyright {
+            color: var(--slate-grey);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal.d-1 { transition-delay: 0.1s; }
+        .reveal.d-2 { transition-delay: 0.2s; }
+        .reveal.d-3 { transition-delay: 0.3s; }
+        .reveal.d-4 { transition-delay: 0.4s; }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .about-image { order: -1; max-width: 500px; margin: 0 auto; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 80px 0; }
+            
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--midnight-blue);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            }
+            body.nav-open .main-nav {
+                right: 0;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav li {
+                margin: 1.5rem 0;
+            }
+            .main-nav a {
+                font-size: 1.2rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .project-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { padding: 2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content { text-align: center; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#home" class="logo">AJ Electric<span>.</span></a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Our Work</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact" class="btn btn-primary">Get a Quote</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="container">
+                <div class="hero-content reveal">
+                    <h1>Powering Your World with <span>Safety and Reliability.</span></h1>
+                    <p>Certified Expertise for Your Home & Business. From Classic Rewiring to Future-Ready EV Charging.</p>
+                    <a href="#contact" class="btn btn-primary">Get a Free Estimate</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <svg class="circuit-path" width="800" height="600" viewBox="0 0 800 600">
+                <path d="M0 300 H 200 V 100 H 400 V 500 H 600 V 200 H 800"/>
+            </svg>
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>Our Electrical Services</h2>
+                    <p>We provide a comprehensive range of expert electrical services, ensuring your space is safe, efficient, and powered for the future.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card reveal d-1">
+                        <div class="service-icon">
+                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 14h3v-2H3v2zm0 4h3v-2H3v2zm0-8h3V8H3v2zm5 0h13V8H8v2zm0 4h13v-2H8v2zm0 4h13v-2H8v2z"/><path d="M0 0h24v24H0z" fill="none"/></svg>
+                        </div>
+                        <h3>Residential Electrical</h3>
+                        <p>From new constructions to historic renovations, we ensure your home's electrical system is safe, reliable, and up to code.</p>
+                    </div>
+                    <div class="service-card reveal d-2">
+                        <div class="service-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/><path d="M0 0h24v24H0z" fill="none"/></svg>
+                        </div>
+                        <h3>Commercial Solutions</h3>
+                        <p>Powering your business with efficient lighting, panel upgrades, and dedicated circuits for all your commercial needs.</p>
+                    </div>
+                    <div class="service-card reveal d-3">
+                        <div class="service-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11C5.84 5 5.28 5.42 5.08 6.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5S18.33 16 17.5 16zM5 11l1.5-4.5h11L19 11H5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>
+                        </div>
+                        <h3>EV Charger Installation</h3>
+                        <p>Future-proof your home or business. We install all major brands of electric vehicle chargers, quickly and safely.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us">
+            <svg class="circuit-path" width="600" height="700" viewBox="0 0 600 700">
+                <path d="M600 0 V 200 H 400 V 500 H 200 V 700 H 0"/>
+            </svg>
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>The AJ Electric Advantage</h2>
+                    <p>Licensed, Insured, and Five-Star Rated. Your Peace of Mind is Our Priority.</p>
+                </div>
+                <div class="why-us-grid">
+                    <div class="feature-item reveal d-1">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <div>
+                            <h4>Certified Experts</h4>
+                            <p>Our team consists of licensed and insured electricians committed to the highest standards of safety and quality.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item reveal d-2">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <div>
+                            <h4>On-Time Guarantee</h4>
+                            <p>We respect your time. Our technicians arrive promptly and work efficiently to complete your project on schedule.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item reveal d-3">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 21z"></path></svg></div>
+                        <div>
+                            <h4>Upfront Pricing</h4>
+                            <p>No surprises. We provide clear, detailed estimates before any work begins, so you know exactly what to expect.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item reveal d-4">
+                        <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <div>
+                            <h4>Safety First</h4>
+                            <p>Your safety is our top priority. We adhere to strict safety protocols and use only the highest quality materials.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>Our Work</h2>
+                    <p>We take pride in our clean, precise work. Explore a gallery of our recent projects across residential and commercial spaces.</p>
+                </div>
+                <div class="project-grid">
+                    <div class="project-card reveal d-1">
+                        <img src="https://images.pexels.com/photos/5691642/pexels-photo-5691642.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern Kitchen Lighting">
+                        <div class="project-overlay">
+                            <h4>Modern Kitchen Lighting</h4>
+                            <p>Residential</p>
+                        </div>
+                    </div>
+                    <div class="project-card reveal d-2">
+                        <img src="https://images.pexels.com/photos/8133177/pexels-photo-8133177.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Commercial Office Fit-out">
+                        <div class="project-overlay">
+                            <h4>Commercial Office Fit-out</h4>
+                            <p>Commercial</p>
+                        </div>
+                    </div>
+                    <div class="project-card reveal d-3">
+                        <img src="https://images.pexels.com/photos/7241416/pexels-photo-7241416.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sleek EV Charger Installation">
+                        <div class="project-overlay">
+                            <h4>Sleek EV Charger Installation</h4>
+                            <p>EV Charging</p>
+                        </div>
+                    </div>
+                    <div class="project-card reveal d-4">
+                        <img src="https://images.pexels.com/photos/6475023/pexels-photo-6475023.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Electrical Panel Upgrade">
+                        <div class="project-overlay">
+                            <h4>Electrical Panel Upgrade</h4>
+                            <p>Residential</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image reveal d-1">
+                        <img src="https://images.pexels.com/photos/8005367/pexels-photo-8005367.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AJ Electric team members working">
+                    </div>
+                    <div class="about-text reveal d-2">
+                        <h3>Our Promise: Old-School Reliability, New-School Technology</h3>
+                        <h2>The Trusted Electrical Partner for Our Community</h2>
+                        <p>AJ Electric LLC was founded on a simple principle: to provide exceptional electrical services with a focus on integrity, quality, and customer satisfaction. We combine decades of hands-on experience with a commitment to staying at the forefront of technology, from smart home integrations to the EV revolution.</p>
+                        <p>Our promise is to treat your property with the same care and respect as we would our own, delivering safe, reliable solutions that stand the test of time.</p>
+                        <p><strong>License #:</strong> C12345678 | <strong>Fully Insured</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>What Our Clients Say</h2>
+                </div>
+                <div class="testimonial-slider reveal">
+                    <div class="testimonial active">
+                        <p class="testimonial-quote">"The team at AJ Electric was fantastic. They were professional, on-time, and their work on our new EV charger was incredibly clean and professional. Highly recommend!"</p>
+                        <p class="testimonial-author">- John D., Anytown</p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-quote">"Finally, an electrician that shows up when they say they will! They solved a complex wiring issue in our older home that two other companies couldn't figure out. Truly experts."</p>
+                        <p class="testimonial-author">- Sarah P., Springfield</p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-quote">"We hired AJ Electric for a complete panel upgrade at our business. The process was seamless and they minimized downtime. A truly professional operation."</p>
+                        <p class="testimonial-author">- Mark R., Business Owner</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>Ready to Start Your Project?</h2>
+                    <p>Let's talk about how we can help. Reach out for a free, no-obligation estimate.</p>
+                </div>
+                <div class="contact-wrapper reveal">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact-details">
+                            <p><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"></path></svg>
+                            <span>(555) 123-4567</span>
+                            </p>
+                            <p><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path></svg>
+                            <span>contact@aj-electricllc.com</span>
+                            </p>
+                            <p><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path></svg>
+                            <span>Serving Anytown, Springfield, and surrounding areas.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                         <div class="form-group">
+                            <input type="text" name="service" placeholder="Service of Interest (e.g., EV Charger)">
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">F</a>
+                <a href="#" aria-label="Yelp">Y</a>
+                <a href="#" aria-label="Instagram">I</a>
+            </div>
+            <p class="copyright">&copy; 2024 AJ Electric LLC. All Rights Reserved. Licensed & Insured.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Cursor Effect ---
+            const cursorDot = document.querySelector(".cursor-dot");
+            const cursorOutline = document.querySelector(".cursor-outline");
+            const body = document.querySelector("body");
+
+            window.addEventListener("mousemove", function (e) {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: "forwards" });
+            });
+            
+            document.querySelectorAll('a, button, .service-card, .project-card, .hamburger').forEach(el => {
+                el.addEventListener('mouseover', () => body.classList.add('link-hover'));
+                el.addEventListener('mouseout', () => body.classList.remove('link-hover'));
+            });
+
+            // --- Sticky Header ---
+            const header = document.querySelector('.site-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- Mobile Navigation ---
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelectorAll('.main-nav a');
+
+            hamburger.addEventListener('click', () => {
+                document.body.classList.toggle('nav-open');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    document.body.classList.remove('nav-open');
+                });
+            });
+
+            // --- Scroll Animations ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // --- Testimonial Slider ---
+            const testimonials = document.querySelectorAll('.testimonial');
+            let currentTestimonial = 0;
+            
+            function showTestimonial(index) {
+                testimonials.forEach((testimonial, i) => {
+                    testimonial.classList.remove('active');
+                    if (i === index) {
+                        testimonial.classList.add('active');
+                    }
+                });
+            }
+            
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000); // Change testimonial every 5 seconds
+            
+            showTestimonial(0); // Show first testimonial initially
+
+        });
+    </script>
+</body>
+</html>
